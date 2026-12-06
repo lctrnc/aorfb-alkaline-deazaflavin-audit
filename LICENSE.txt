@@ -1,0 +1,183 @@
+Licensed under PolyForm Noncommercial License 1.0.0
+
+# PolyForm Noncommercial License 1.0.0
+<https://polyformproject.org/licenses/noncommercial/1.0.0>
+
+## Acceptance
+In order to get any license under these terms, you must agree to them as both
+strict obligations and conditions to all your licenses.
+
+## Copyright License
+The licensor grants you a copyright license for the software to do everything
+you might do with the software that would otherwise infringe the licensor's
+copyright in it for any permitted purpose. However, you may only distribute
+the software according to Distribution License and make changes or new works
+based on the software according to Changes and New Works License.
+
+## Distribution License
+The licensor grants you an additional copyright license to distribute copies
+of the software. Your license to distribute covers distributing the software
+with changes and new works permitted by Changes and New Works License.
+
+## Notices
+You must ensure that anyone who gets a copy of any part of the software from
+you also gets a copy of these terms or the URL for them above, as well as
+copies of any plain-text lines beginning with `Required Notice:` that the
+licensor provided with the software.
+
+Required Notice: Copyright (c) 2026 Andres Sebastian Pirolo (ORCID: 0009-0004-3899-1222, Email: lctrnc1@gmail.com)
+
+## Changes and New Works License
+The licensor grants you an additional copyright license to make changes and
+new works based on the software for any permitted purpose.
+
+## Patent License
+The licensor grants you a patent license for the software that covers patent
+claims the licensor can license, or becomes able to license, that you would
+infringe by using the software.
+
+## Noncommercial Purposes
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+Personal use for research, experiment, and testing for the benefit of public
+knowledge, personal study, private entertainment, hobby projects, amateur
+pursuits, or religious observance, without any anticipated commercial
+application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+Use by any charitable organization, educational institution, public research
+organization, public safety or health organization, environmental protection
+organization, or government institution is use for a permitted purpose
+regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+You may have "fair use" rights for the software under the law. These terms
+do not limit them.
+
+## No Other Rights
+These terms do not allow you to sublicense or transfer any of your licenses
+to anyone else, or prevent the licensor from granting licenses to anyone else.
+These terms do not imply any other licenses.
+
+## Patent Defense
+If you make any written claim that the software infringes or contributes to
+infringement of any patent, your patent license for the software granted under
+these terms ends immediately. If your company makes such a claim, your patent
+license ends immediately for work on behalf of your company.
+
+## Violations
+The first time you are notified in writing that you have violated any of these
+terms, or done anything with the software not covered by your licenses, your
+licenses can nonetheless continue if you come into full compliance with these
+terms, and take practical steps to correct past violations, within 32 days of
+receiving notice. Otherwise, all your licenses end immediately.
+
+## No Liability
+As far as the law allows, the software comes as is, without any warranty or
+condition, and the licensor will not be liable to you for any damages arising
+out of these terms or the use or nature of the software, under any kind of
+legal claim.
+
+## Definitions
+The licensor is the individual or entity offering these terms, and the
+software is the software the licensor makes available under these terms.
+You refers to the individual or entity agreeing to these terms.
+Your company is any legal entity, sole proprietorship, or other kind of
+organization that you work for, plus all organizations that have control
+over, are under the control of, or are under common control with that
+organization. Control means ownership of substantially all the assets of an
+entity, or the power to direct its management and policies by vote, contract,
+or otherwise. Control can be direct or indirect.
+Your licenses are all the licenses granted to you for the software under
+these terms.
+Use means anything you do with the software requiring one of your licenses.
+
+================================================================================
+STATEMENT OF PRIOR ART AND ADDITIONAL LICENSE TERMS
+Aligned with PolyForm Noncommercial License 1.0.0
+================================================================================
+
+Author: Andrés Sebastián Pirolo
+ORCID:  0009-0004-3899-1222
+Commercial Licensing / IP Contact: lctrnc1@gmail.com
+
+1. PERMITTED USE
+Academic research, independent study, education, benchmarking, validation,
+reproducibility studies, and noncommercial experimental evaluation are permitted
+under the terms of the PolyForm Noncommercial License 1.0.0, provided proper
+attribution is given and the author is notified upon publication/dissemination.
+
+2. STATEMENT OF PRIOR ART
+This document constitutes a formal public disclosure establishing prior art for:
+  Title: Single-Atom N5 -> C5 Electronic Reprogramming and Matched Isoalloxazine
+         Benchmarking Break the Voltage-Hydrolysis Pareto Frontier in Alkaline
+         Aqueous Organic Redox Flow Batteries (v2.0)
+  Files: Pirolo2026_AORFB_Alkaline_Alloxazine_Deazaflavin_v2.0.pdf, latex/, data/, scripts/,
+         notebooks/, DISCLAIMER.txt, README.md, CITATION.cff
+
+Specific contributions disclosed herein:
+  (a) Iso-charge (z -> z) PCET zero-Born-bias formulation and aliphatic
+      sigma-spacer redox tuning law across PQ-(CH2)_n-SO3^- (n = 0..3):
+      -0.1029 V/CH2 (R^2 = 0.9968, def2-SVP) and -0.0878 V/CH2 (R^2 = 0.9927,
+      B3LYP-D3BJ/def2-TZVPD/C-PCM).
+  (b) Identification of PQ-CH2SO3^- (C1) as the optimal marine DOC compromise
+      (E_pH8.1 = +0.184 V TZVPD / +0.215 V SVP, Parr omega = 3.50 eV, zero
+      unsubstituted Michael ring sites).
+  (c) Anionic-versus-cationic tether acidity divergence rule demonstrating a
+      -7.35 pKa-unit drop from PQ-CH2SO3^- to cationic PQ-C2H4NMe3^+.
+  (d) Automated RDKit/GFN2-xTB/GPU4PySCF warm-start SCF and diffuse
+      triple-zeta LOO-CV audit pipeline (14.0 mV in-sample, 21.1 mV LOO-CV).
+
+3. SCOPE OF THE LICENSE
+All implementations of the methods, mediator designs, screening pipelines,
+and thermochemical workflows described herein—whether in software, hardware,
+electrochemical flow cells, or chemical synthesis—are governed exclusively by
+the PolyForm Noncommercial License 1.0.0. License applicability is determined
+by functional equivalence rather than textual similarity.
+
+4. NONCOMMERCIAL RESTRICTION
+Any use of this work falling outside noncommercial use as defined by the
+PolyForm Noncommercial License 1.0.0 is strictly prohibited without a separate
+written commercial license.
+
+5. COMMERCIAL AND OPERATIONAL USE
+Any commercial, corporate, industrial, governmental-commercial, financial, or
+revenue-generating use—in whole or in part—requires explicit written
+authorization from Andrés Sebastián Pirolo (lctrnc1@gmail.com). This includes
+integration into commercial commercial aqueous organic redox flow batteries (AORFBs), stationary grid
+storage electrolytes, 5-deazaflavin anolyte formulations, long-duration energy
+storage (LDES) stacks, chemical manufacturing, or proprietary computational
+screening pipelines.
+
+6. DERIVATIVE WORKS AND CODE SIZE IRRELEVANCE (NO DE MINIMIS EXCEPTION)
+Reimplementation, translation, refactoring, chemical analog substitution, or
+claims of functional equivalence do not remove a work from the scope of this
+license. Applicability is independent of code size, line count, or partial
+extraction. There is no de minimis exception.
+
+7. KNOWLEDGE CONTAMINATION AND ATTRIBUTION
+Any individual or entity that has reviewed, studied, tested, or otherwise
+been exposed to the materials in this record shall be considered
+knowledge-contaminated. Subsequent commercial implementations are not
+considered clean-room unless supported by contemporaneous, auditable evidence
+of prior independent development.
+
+8. INTELLECTUAL PROPERTY OWNERSHIP & NO ADDITIONAL RIGHTS
+All intellectual property rights remain with Andrés Sebastián Pirolo, subject
+only to the permissions explicitly granted herein.
+
+9. ENFORCEMENT AND REMEDIES
+Any direct or derivative commercial implementation without a prior commercial
+license shall be considered willful infringement under WIPO treaties, the
+Berne Convention, and applicable international IP law. In the event of
+litigation, the infringing party shall bear all court costs, expert witness
+fees, and forensic audit expenses.
+
+10. ACADEMIC MANUSCRIPT LICENSE
+The accompanying manuscript PDF, LaTeX source, and figures are licensed under
+Creative Commons Attribution-NonCommercial 4.0 International
+(CC BY-NC 4.0).
+
+(c) 2026 Andrés Sebastián Pirolo. All rights reserved.
+Buenos Aires, Argentina | ORCID: 0009-0004-3899-1222 | lctrnc1@gmail.com
