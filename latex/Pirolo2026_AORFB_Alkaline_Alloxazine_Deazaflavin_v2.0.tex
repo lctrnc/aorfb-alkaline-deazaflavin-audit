@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+
+\definecolor{mainblue}{RGB}{40,75,110}
+\definecolor{lightblue}{RGB}{230,238,246}
+\definecolor{darkgreen}{RGB}{55,105,75}
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=mainblue,
+    citecolor=mainblue,
+    urlcolor=mainblue,
+    pdftitle={Multi-Level Quantum Audit of Single-Atom N5 to C5 Substitution in Alkaline Isoalloxazines (v2.0)},
+    pdfauthor={Andres Sebastian Pirolo}
+]{hyperref}
+
+\setstretch{1.25}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{Research Manuscript}}
+\fancyhead[R]{\small\textit{\leftmark}}
+\fancyfoot[C]{\thepage}
+\fancyfoot[L]{\tiny Andr\'es Sebasti\'an Pirolo}
+\fancyfoot[R]{\tiny Version 2.0}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex \@plus -1ex \@minus -.2ex}{1.2ex \@plus .2ex}{\normalfont\Large\bfseries\color{mainblue}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.0ex \@plus -1ex \@minus -.2ex}{0.8ex \@plus .2ex}{\normalfont\large\bfseries\color{mainblue}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}{-1.5ex \@plus -.5ex \@minus -.2ex}{0.5ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\makeatother
+\captionsetup{font={small},labelfont={bf,color=mainblue}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\begin{document}
+
+% ============================================================
+% PAGE 1: DEDICATED TITLE PAGE
+% ============================================================
+\thispagestyle{empty}
+\begin{center}
+  {\LARGE\bfseries\color{mainblue} Multi-Level Quantum Audit of Single-Atom $\mathrm{N5 \to C5}$ Substitution in Alkaline Isoalloxazines: Basis-Set Attenuation, Conformational Boltzmann Collapse, and Non-Additive Redox Tuning\par}
+  \vspace{0.30cm}
+  {\large\bfseries Andr\'es Sebasti\'an Pirolo\par}
+  \vspace{0.18cm}
+  {\small
+  Independent Researcher \\
+  Buenos Aires, Argentina \\
+  Corresponding author: \href{mailto:lctrnc1@gmail.com}{lctrnc1@gmail.com} \quad$\cdot$\quad \href{mailto:andrespirolo@gmail.com}{andrespirolo@gmail.com} \\
+  ORCID: \href{https://orcid.org/0009-0004-3899-1222}{0009-0004-3899-1222} \\
+  December 5, 2026 \quad$\cdot$\quad Version 2.0 \quad$\cdot$\quad DOI: \href{https://doi.org/10.5281/zenodo.24850176}{10.5281/zenodo.24850176}
+  \par}
+\end{center}
+
+\vspace{0.25cm}
+\begin{abstract}
+\begin{quote}
+High-throughput quantum screening of alkaline aqueous organic redox flow battery (AORFB) anolytes frequently relies on double-zeta continuum density functional theory, single-conformer geometries, and electronic adduct energies without thermal corrections. Here we subject single-atom nitrogen-to-carbon ($\mathrm{N5 \to C5}$) reprogramming in matched N10-methyl isoalloxazines and 5-deazaflavins to a progressive four-tier computational audit on NVIDIA H100 and A100 GPUs: double-zeta screening across nineteen anolytes (fifty-nine states), diffuse triple-zeta single-point validation with dispersion, multi-conformer Boltzmann ensemble averaging, and semiempirical harmonic thermal corrections. Our audit exposes a decisive methodological false positive alongside a genuine electronic non-additivity law. While double-zeta single-conformer calculations predict an apparently large hydroxide-stabilization gain of roughly six kilocalories per mole for N5-to-C5 substitution across 7,8-dimethoxy and 7,8-bis(dimethylamino) derivatives, upgrading to diffuse triple-zeta ensembles with thermal corrections collapses this apparent gain to zero (minus 0.14 to minus 0.25 kilocalories per mole), leaving only a modest, reproducible two kilocalorie per mole stabilization in the rigid 7,8-dimethyl parent. Conversely, the cathodic redox shift survives ensemble averaging robustly and exhibits strong non-additivity: electron-donating 7,8-substituents shift reduction potentials four to six times more cathodically in 5-deazaflavins (minus 131 to minus 241 millivolts) than in matched flavins (minus 33 to minus 41 millivolts) due to aromaticity disruption upon C5-H2 formation. These findings establish rigorous methodological guardrails against basis-set and conformer artifacts in computational AORFB screening.
+\end{quote}
+\end{abstract}
+
+\vspace{0.20cm}
+\noindent\textbf{Keywords:} Aqueous organic redox flow battery; Computational audit; 5-Deazaflavin; Isoalloxazine; Boltzmann conformational ensemble; Diffuse triple-zeta DFT; Born-charging correction; Non-additive redox tuning; Alkaline hydrolysis; Long-duration energy storage.
+
+\vspace{0.20cm}
+\noindent\textbf{Subject Classification:} Physical Chemistry (Electrochemistry, Quantum Chemistry); Energy Storage Materials; Computational Molecular Design.
+
+\clearpage
+
+% ============================================================
+% SECTION 1: INTRODUCTION
+% ============================================================
+\section{Introduction}
+\label{sec:introduction}
+
+Stationary grid storage of intermittent solar and wind electricity motivates nonflammable, long-duration aqueous organic redox flow batteries (AORFBs) free of critical minerals such as lithium, cobalt, and vanadium~\cite{Lin2015,Lin2016}. Although their lower volumetric energy density restricts deployment to stationary solar farms, wind plants, and microgrids rather than mobile applications, pairing alkaline organic anolytes with potassium ferro/ferricyanide ($\mathrm{K_4[Fe(CN)_6]/K_3[Fe(CN)_6]}$, $E^\circ \approx +0.510\,\mathrm{V}$ vs.\ SHE) enables $1.2\text{--}1.4\,\mathrm{V}$ cells using purely $\mathrm{C,H,N,O,S}$ active materials~\cite{Lin2015,Lin2016,Orita2016,Hollas2018}.
+
+In alkaline flow cells ($\mathrm{pH}\,14$), flavin and alloxazine anolytes such as alloxazine-$7/8$-carboxylic acid ($\mathrm{ACA}$)~\cite{Lin2016} and flavin mononucleotide ($\mathrm{FMN}$)~\cite{Orita2016} suffer from nucleophilic hydroxide ($\mathrm{OH^-}$) attack at the pyrimidinedione $\mathrm{C4=O}$ carbonyl. Inspired by the single-atom $\mathrm{N5 \to C5}$ perturbation that shifts riboflavin ($-199\,\mathrm{mV}$) to $5$-deazariboflavin ($-273\,\mathrm{mV}$, $\Delta E_{\mathrm{red}}^{\mathrm{exp}} = -74\,\mathrm{mV}$)~\cite{Stankovich1976,MSOX2007} and our companion coenzyme study~\cite{PiroloCoenzyme2026}, we initially investigated whether $\mathrm{N5 \to C5}$ substitution combined with electron-donating $7,8$-substituents could simultaneously suppress $\mathrm{C4=O}$ hydrolysis and increase cell voltage.
+
+Although high-throughput DFT screening of aza-aromatic AORFB anolytes~\cite{Zhang2022} and comparative electrochemistry of flavin and deazaflavin derivatives~\cite{Simkova2025} have been reported recently, alkaline 5-deazaflavin AORFBs remain unexplored. Crucially, routine computational screening of alkaline AORFBs carries four silent failure modes: (i) quadratic continuum Born-charging bias ($\propto \Delta q^2$) across mixed polyanions; (ii) severe overestimation of $\mathrm{OH^-}$-adduct stabilization in double-zeta basis sets lacking diffuse functions (\texttt{def2-SVP}); (iii) single-conformer sampling errors of $2\text{--}6\,\mathrm{kcal\,mol^{-1}}$ ($\pm 75\,\mathrm{mV}$) in flexible $7,8$-dialkoxy and $7,8$-bis(dimethylamino) derivatives; and (iv) omission of zero-point and thermal free-energy corrections ($\Delta G_{\mathrm{corr}}$).
+
+In this Version~2.0 audited release, we report the complete four-tier cascade—from $59$ double-zeta states through $24$ diffuse triple-zeta states, multi-conformer Boltzmann ensembles ($45$ raw conformers relaxed in parallel \texttt{GFN2-xTB/ALPB} and scored at \texttt{B3LYP-D3BJ/\hspace{0pt}def2-TZVPD/\hspace{0pt}C-PCM}), and harmonic thermal audits (\texttt{xtb --hess}). Rather than overstating a fragile screening hit, our results establish two rigorous, reproducible conclusions: (1) the apparent $+6\,\mathrm{kcal\,mol^{-1}}$ hydrolysis protection of $\mathrm{N5 \to C5}$ in substituted $7,8$-donor derivatives is a methodological false positive that collapses to $\Delta\Delta G \approx 0$ once diffuse functions, conformational ensembles, and thermal corrections are included, leaving only a modest $+2.0\,\mathrm{kcal\,mol^{-1}}$ gain in the rigid $7,8$-dimethyl parent; and (2) $7,8$-donor substituents exhibit strong \emph{non-additive} cathodic redox amplification ($4\text{--}6\times$ larger in $5$-deazaflavins than in matched flavins) driven by aromaticity loss upon $\mathrm{C5\text{-}H_2}$ formation.
+
+% ============================================================
+% SECTION 2: THEORETICAL BACKGROUND & FORMAL FRAMEWORK
+% ============================================================
+\section{Theoretical Background and Formal Framework}
+\label{sec:background}
+
+At $\mathrm{pH}\,14$, uniform two-electron, one-proton reduction of an oxidized organic anolyte $\mathrm{Ox}^{q_{\mathrm{ox}}}$ and nucleophilic hydroxide addition at $\mathrm{C4=O}$ follow:
+
+\begin{equation}
+  \mathrm{Ox}^{q_{\mathrm{ox}}} + 2\mathrm{e}^- + \mathrm{H}^+ \longrightarrow \mathrm{RedH}^{q_{\mathrm{red}}}, \qquad q_{\mathrm{red}} = q_{\mathrm{ox}} - 1
+  \label{eq:red}
+\end{equation}
+
+\begin{equation}
+  \mathrm{Ox}^{q_{\mathrm{ox}}} + \mathrm{OH}^- \longrightarrow [\mathrm{Ox\text{--}OH}]^{q_{\mathrm{ox}}-1}
+  \label{eq:oh}
+\end{equation}
+
+The raw electronic reduction potential $E_{\mathrm{raw}}$ and electronic adduct energy $\Delta E_{\mathrm{OH^-}}$ are defined by:
+
+\begin{equation}
+  E_{\mathrm{raw}} = -\frac{E(\mathrm{RedH}^{q_{\mathrm{red}}}) - E(\mathrm{Ox}^{q_{\mathrm{ox}}})}{2F}, \qquad
+  \Delta E_{\mathrm{OH^-}} = E\bigl([\mathrm{Ox\text{--}OH}]^{q_{\mathrm{ox}}-1}\bigr) - E(\mathrm{Ox}^{q_{\mathrm{ox}}}) - E(\mathrm{OH}^-)
+  \label{eq:eraw_deoh}
+\end{equation}
+
+For a multi-conformer ensemble $\{E_k\}_{k=1}^{M}$ evaluated at \texttt{B3LYP-D3BJ/\hspace{0pt}def2-TZVPD/\hspace{0pt}C-PCM}, the Boltzmann-weighted ensemble electronic energy at $T = 298.15\,\mathrm{K}$ ($k_B T = 0.5925\,\mathrm{kcal\,mol^{-1}}$) is computed as:
+
+\begin{equation}
+  G_{\mathrm{ens}} = E_{\min} - k_B T \ln \sum_{k=1}^{M} \exp\left(-\frac{E_k - E_{\min}}{k_B T}\right)
+  \label{eq:boltz}
+\end{equation}
+
+\begin{proposition}[First-Order Born-Charging Calibration and Iso-Charge Cancellation]
+Under a uniform effective cavity-radius approximation ($a_A \approx a_B = a$) in continuum solvation (\texttt{C-PCM}), a first-order solvation-radius error $\delta(1/a)$ propagates linearly in the charge-squared jump $\Delta(q^2) = q_{\mathrm{red}}^2 - q_{\mathrm{ox}}^2 = 1 - 2q_{\mathrm{ox}}$:
+\begin{equation}
+  E^\circ_{\mathrm{Born}} = E_{\mathrm{raw}} + c_0 + c_1\,\Delta(q^2)
+  \label{eq:born}
+\end{equation}
+For any iso-charge comparison between structurally homologous species $A$ and $B$ sharing identical $(q_{\mathrm{ox}}, q_{\mathrm{red}})$, the leading first-order Born term cancels ($\Delta E^\circ \approx E_{\mathrm{raw}}(B) - E_{\mathrm{raw}}(A)$ and $\Delta\Delta E_{\mathrm{OH^-}} \approx \Delta E_{\mathrm{OH^-}}(B) - \Delta E_{\mathrm{OH^-}}(A)$), whereas cross-charge comparisons ($q_{\mathrm{ox}}(A) \neq q_{\mathrm{ox}}(B)$) retain uncancelled Born and continuum-$\mathrm{OH^-}$ errors.
+\end{proposition}
+
+\begin{proof}
+Since $G_{\mathrm{Born}}(q) = -\kappa q^2/a$, a uniform cavity-radius mismatch $\delta(1/a)$ shifts the differential reduction energy by $-\kappa\,\delta(1/a)(q_{\mathrm{red}}^2 - q_{\mathrm{ox}}^2) = -\kappa\,\delta(1/a)\,\Delta(q^2)$. Subtracting Eq.~(\ref{eq:born}) for two homologous species with equal $q_{\mathrm{ox}}$ cancels both $c_0$ and $c_1\,\Delta(q^2)$ identically; the same charge-squared cancellation holds for $\Delta\Delta E_{\mathrm{OH^-}}$ strictly within equal $q_{\mathrm{ox}}$.
+\end{proof}
+
+% ============================================================
+% SECTION 3: COMPUTATIONAL METHODOLOGY
+% ============================================================
+\section{Computational Methodology}
+\label{sec:methodology}
+
+Our audit progressed through four strictly checkpointed tiers implemented in Python (\texttt{RDKit}, \texttt{xtb 6.7.1}, and \texttt{GPU4PySCF} on NVIDIA H100 and A100-SXM4-40GB GPUs)~\cite{Bannwarth2019,Ehlert2021,Weigend2005,Wu2024,Li2025}:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Tier 1 — Double-Zeta Baseline ($59$ states):} $19$ alkaline anolytes ($\mathrm{Ox}, \mathrm{RedH}, \mathrm{Ox\text{--}OH}$) plus $\mathrm{OH^-}/\mathrm{H_2O}$ standardized in \texttt{RDKit} (exact atom balance, charge parity, and verified $\mathrm{C5\text{-}H_2}$ tautomerism in reduced $5$-deazaflavins), relaxed at \texttt{GFN2-xTB/ALPB(H2O)}, and evaluated at warm-started \texttt{PBE} and \texttt{B3LYP/\hspace{0pt}def2-SVP/\hspace{0pt}C-PCM} ($\varepsilon = 78.355$, $\varepsilon_{\mathrm{opt}} = 1.78$).
+  \item \textbf{Tier 2 — Diffuse Triple-Zeta Benchmark ($24$ states):} Density-fitted \texttt{B3LYP-D3BJ/\hspace{0pt}def2-TZVPD/\hspace{0pt}C-PCM} across $\mathrm{OH^-}$ ($1$), seven carbonyl anolytes $\times 3$ states ($21$), and the $\mathrm{DHPS}$ redox pair ($2$), audited via out-of-sample Leave-One-Out cross-validation (LOO-CV) on the three experimental anchors ($\mathrm{LF\_pH14}$, $\mathrm{ACA}$, $\mathrm{DHPS}$).
+  \item \textbf{Tier 3 — Multi-Conformer Boltzmann Ensemble (A100):} For the matched $\mathrm{N10\text{-}Me}$ pairs ($\mathrm{78\_diMe}$, $\mathrm{78\_diOMe}$, $\mathrm{78\_diNMe2}$, and unsubstituted isoalloxazine), up to $60$ \texttt{ETKDGv3} conformers per state were pre-optimized with \texttt{MMFF94}, RMSD-pruned ($\ge 0.5\,\text{\AA}$, $8\,\mathrm{kcal\,mol^{-1}}$ window, max $8$ raw conformers), relaxed in parallel \texttt{GFN2-xTB/ALPB(H2O)}, filtered to unique conformers within $3\,\mathrm{kcal\,mol^{-1}}$ (max $5$ per state), and scored at \texttt{B3LYP-D3BJ/\hspace{0pt}def2-TZVPD/\hspace{0pt}C-PCM} via Eq.~(\ref{eq:boltz}).
+  \item \textbf{Tier 4 — Harmonic Thermal and ZPE Corrections:} Semiempirical Hessian evaluations (\texttt{xtb --hess --gfn 2 --alpb water}) on the optimized geometries yielded $\Delta G_{\mathrm{corr}} = (G_{\mathrm{tot}} - E_{\mathrm{el}})$ to estimate $\Delta\Delta G \approx \Delta\Delta E_{\mathrm{el}}^{\mathrm{TZVPD}} + \Delta\Delta G_{\mathrm{corr}}$.
+\end{enumerate}
+
+% ============================================================
+% SECTION 4: RESULTS OF THE FOUR-TIER AUDIT
+% ============================================================
+\section{Results of the Four-Tier Audit}
+\label{sec:results}
+
+\subsection{Collapse of Apparent $\mathrm{N5 \to C5}$ Hydrolysis Stabilization Across Tiers}
+
+Table~\ref{tab:cascade} traces the fate of the $\mathrm{N5 \to C5}$ hydrolysis shift ($\Delta\Delta E_{\mathrm{OH^-}}$) and redox shift ($\Delta E_{\mathrm{red}}$) across all four methodological tiers on matched iso-charge ($q_{\mathrm{ox}} = -1$) $\mathrm{N10\text{-}Me}$ pairs.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Four-tier methodological cascade for pure iso-charge ($q_{\mathrm{ox}} = -1$) $\mathrm{N5 \to C5}$ shifts on matched $\mathrm{N10\text{-}Me}$ isoalloxazine pairs. Upgrading from \texttt{def2-SVP} single-conformer screening to \texttt{def2-TZVPD+\hspace{0pt}D3BJ} Boltzmann ensembles + \texttt{xtb --hess} thermal corrections collapses $\Delta\Delta G_{\mathrm{OH^-}}$ to zero in both $7,8$-substituted pairs.}
+  \label{tab:cascade}
+  \scriptsize
+  \setlength{\tabcolsep}{2.5pt}
+  \begin{tabular}{lccccccc}
+    \toprule
+    \textbf{Matched $\mathrm{N10\text{-}Me}$ Pair} & $\Delta\Delta E_{\mathrm{OH^-}}^{\mathrm{SVP}}$ & $\Delta\Delta E_{\mathrm{OH^-}}^{\mathrm{TZ,1conf}}$ & $\Delta\Delta E_{\mathrm{OH^-}}^{\mathrm{TZ,Boltz}}$ & $\Delta\Delta G_{\mathrm{corr}}^{\mathrm{xTB}}$ & $\Delta\Delta G_{\mathrm{est}}$ & $\Delta E_{\mathrm{red}}^{\mathrm{SVP}}$ & $\Delta E_{\mathrm{red}}^{\mathrm{TZ,Boltz}}$ \\
+    & (kcal/mol) & (kcal/mol) & (kcal/mol) & (kcal/mol) & (kcal/mol) & (mV) & (mV) \\
+    \midrule
+    \rowcolor{lightblue!55} $\mathbf{78\_diMe\_LF \to 78\_diMe\_5dLF}$ & $+6.36$ & $+1.87$ & $\mathbf{+1.99}$ & $0.00$ & $\mathbf{+1.99}$ & $-93.0$ & $\mathbf{-114.3}$ \\
+    $\mathrm{Isoallox(H) \to 5d\text{-}Isoallox(H)}$ & --- & $+1.42$ & $+1.42$ & $0.00$ & $+1.42$ & --- & $-135.0$ \\
+    $\mathrm{78\_diOMe\_LF \to 78\_diOMe\_5dLF}$ & $+5.70$ & $+0.72$ & $\mathbf{+0.65}$ & $-0.79$ & $\mathbf{-0.14}$ & $-59.0$ & $\mathbf{-314.8}$ \\
+    $\mathrm{78\_diNMe2\_LF \to 78\_diNMe2\_5dLF}$ & $+6.28$ & $+2.51$ & $\mathbf{+0.52}$ & $-0.77$ & $\mathbf{-0.25}$ & $-72.0$ & $\mathbf{-212.7}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Three stark methodological lessons emerge directly from Table~\ref{tab:cascade}:
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Basis-set attenuation ($\sim 65\text{--}87\%$):} Moving from \texttt{def2-SVP} to \texttt{def2-TZVPD+\hspace{0pt}D3BJ} immediately drops $\Delta\Delta E_{\mathrm{OH^-}}$ from $+5.70\text{--}6.36\,\mathrm{kcal\,mol^{-1}}$ to $+0.72\text{--}2.51\,\mathrm{kcal\,mol^{-1}}$ because diffuse functions are mandatory to describe anionic $\mathrm{OH^-}$ and tetrahedral oxyanion adducts.
+  \item \textbf{Conformational Boltzmann collapse in flexible $7,8$-donors:} For \texttt{78\_diNMe2\_5dLF\_\_oh}, conformational sampling located a conformer $1.47\,\mathrm{kcal\,mol^{-1}}$ below the single-conformer geometry (and $0.67\,\mathrm{kcal\,mol^{-1}}$ lower for \texttt{78\_diNMe2\_LF\_\_ox}), collapsing $\Delta\Delta E_{\mathrm{OH^-}}$ from $+2.51$ down to $+0.52\,\mathrm{kcal\,mol^{-1}}$ in the merged multi-run ensemble (while $\mathrm{78\_diOMe\_LF\_\_oh}$ exhibits a $4.68\,\mathrm{kcal\,mol^{-1}}$ DFT conformer spread missed by \texttt{MMFF94/xTB} pre-filtering). Adding harmonic thermal/ZPE corrections ($\Delta\Delta G_{\mathrm{corr}} = -0.77$ to $-0.79\,\mathrm{kcal\,mol^{-1}}$) yields $\Delta\Delta G_{\mathrm{est}} \approx -0.14$ and $-0.25\,\mathrm{kcal\,mol^{-1}}$—indistinguishable from zero.
+  \item \textbf{Single-conformer redox errors of $\pm 75\,\mathrm{mV}$:} In $\mathrm{78\_diNMe2}$, multi-conformer \texttt{ETKDGv3/MMFF94} initialization before \texttt{xTB} found minima $5.66\,\mathrm{kcal\,mol^{-1}}$ lower for \texttt{78\_diNMe2\_LF\_\_red} ($+74.0\,\mathrm{mV}$ shift on $\mathrm{LF}$) and $3.32\,\mathrm{kcal\,mol^{-1}}$ lower for \texttt{78\_diNMe2\_5dLF\_\_ox} ($-74.9\,\mathrm{mV}$ shift on $\mathrm{5dLF}$), shifting $\Delta E_{\mathrm{red}}$ from $-78.2\,\mathrm{mV}$ (single conformer) to $-212.7\,\mathrm{mV}$ (merged Boltzmann ensemble, agreeing with $E_{\min}$ within $0.3\,\mathrm{mV}$). Consequently, the calibrated potential of $\mathrm{78\_diNMe2\_5dLF}$ moves from $-0.767\,\mathrm{V}$ to approximately $-0.845\,\mathrm{V}$ ($-17\,\mathrm{mV}$ below the $-0.828\,\mathrm{V}$ thermodynamic HER line)—right across the $-0.828\,\mathrm{V}$ thermodynamic HER line and well inside the $95.7\,\mathrm{mV}$ out-of-sample LOO-CV calibration uncertainty.
+\end{enumerate}
+
+\subsection{Non-Additive Substituent Effects Against the True $7,8$-Dimethyl Parent}
+
+Evaluating $7,8$-donor substitution against the verified $7,8$-dimethyl parent ($\mathrm{78\_diMe\_LF}$ and $\mathrm{78\_diMe\_5dLF}$, both rigid $n=1$ ensembles) reveals a striking physical-organic non-additivity (Table~\ref{tab:nonadd}):
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Boltzmann-averaged \texttt{B3LYP-D3BJ/\hspace{0pt}def2-TZVPD/\hspace{0pt}C-PCM} substituent effects relative to the true $7,8$-dimethyl parent ($\mathrm{78\_diMe\_LF}$ vs.\ $\mathrm{78\_diMe\_5dLF}$), demonstrating $4\text{--}6\times$ cathodic amplification and hydrolysis saturation in $5$-deazaflavins.}
+  \label{tab:nonadd}
+  \scriptsize
+  \setlength{\tabcolsep}{6.0pt}
+  \begin{tabular}{llcc}
+    \toprule
+    \textbf{Substituent (vs.\ $7,8$-diMe)} & \textbf{Scaffold ($\mathrm{N10\text{-}Me}$)} & $\Delta\Delta E_{\mathrm{OH^-}}^{\mathrm{Boltz}}$ (kcal/mol) & $\Delta E_{\mathrm{red}}^{\mathrm{Boltz}}$ (mV) \\
+    \midrule
+    $\mathrm{7,8\text{-}diOMe}$ & Flavin ($\mathrm{N5}$, $\mathrm{LF}$) & $+2.18$ & $-40.9$ \\
+    \rowcolor{lightblue!55} $\mathrm{7,8\text{-}diOMe}$ & $5$-Deazaflavin ($\mathrm{C5}$, $\mathrm{5dLF}$) & $+0.84$ & $\mathbf{-241.4}$ \\
+    $\mathrm{7,8\text{-}diNMe_2}$ & Flavin ($\mathrm{N5}$, $\mathrm{LF}$) & $+1.83$ & $-32.7$ \\
+    \rowcolor{lightblue!55} $\mathrm{7,8\text{-}diNMe_2}$ & $5$-Deazaflavin ($\mathrm{C5}$, $\mathrm{5dLF}$) & $+0.35$ & $\mathbf{-131.1}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In matched flavins ($\mathrm{N5}$), replacing $7,8$-methyls with strong $\pi$-donors ($\mathrm{diOMe}$ or $\mathrm{diNMe_2}$) modestly stabilizes $\mathrm{C4=O}$ against $\mathrm{OH^-}$ ($+1.83$ to $+2.18\,\mathrm{kcal\,mol^{-1}}$) and shifts $E^\circ_{2e}$ mildly cathodically ($-32.7$ to $-40.9\,\mathrm{mV}$). In matched $5$-deazaflavins ($\mathrm{C5}$), however, the exact same donors yield minimal additional hydrolysis shielding ($+0.35$ to $+0.84\,\mathrm{kcal\,mol^{-1}}$—confirming saturation) while amplifying the cathodic redox shift by $4.0\text{--}5.9\times$ ($-131.1\,\mathrm{mV}$ for $\mathrm{diNMe_2}$ and $-241.4\,\mathrm{mV}$ for $\mathrm{diOMe}$). Mechanistically, two-electron reduction of $5$-deazaflavins protonates $\mathrm{C5}$ to an $sp^3$ methylene ($\mathrm{C5\text{-}H_2}$), severing $\pi$-conjugation across the central ring; consequently, $7,8$-donors selectively stabilize the planar oxidized quinonoid state relative to the broken-conjugation $\mathrm{C5\text{-}H_2}$ reduced state, driving a much steeper cathodic potential drop.
+
+\subsection{Out-of-Sample Born LOO-CV and Iso-Charge Parr Diagnostics}
+
+Across the full $19$-anolyte \texttt{def2-SVP} baseline ($59$ converged states, $r(\mathrm{PBE\ vs.\ B3LYP}) = 0.9963$), Born-charging calibration cuts in-sample error from $255.2$ to $50.0\,\mathrm{mV}$ ($4$ anchors) and at \texttt{def2-TZVPD+\hspace{0pt}D3BJ} from $264.6$ to $25.5\,\mathrm{mV}$ ($3$ anchors). However, out-of-sample Leave-One-Out CV remains substantial: $\mathrm{LOO\ MAE} = 132.4\,\mathrm{mV}$ at \texttt{def2-SVP} and $\mathbf{95.7\,\mathrm{mV}}$ at \texttt{def2-TZVPD+\hspace{0pt}D3BJ} (residuals: $\mathrm{ACA} = -57\,\mathrm{mV}$, $\mathrm{LF\_pH14} = +115\,\mathrm{mV}$, $\mathrm{DHPS} = +115\,\mathrm{mV}$), because charge state is confounded with chemical family ($\Delta q^2 = 3$ flavin, $\Delta q^2 = 7$ phenazine). Likewise, while Parr electrophilicity $\omega$ correlates at $r = -0.9255$ across mixed-charge carbonyl anolytes ($N=15$), restricting strictly to iso-charge $q_{\mathrm{ox}} = -1$ lowers the correlation to $r = -0.7872$ ($R^2 = 0.620$, $N=11$).
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{aorfb_v1_1_fig2_pareto_and_parr.pdf}
+  \caption{Tier-1 double-zeta screening baseline across $19$ alkaline anolytes (\texttt{B3LYP/\hspace{0pt}def2-SVP/\hspace{0pt}C-PCM}), showing why apparent single-conformer $\mathrm{N5 \to C5}$ gains ($+5.7\text{--}6.4\,\mathrm{kcal\,mol^{-1}}$) require multi-tier diffuse triple-zeta and Boltzmann verification (Table~\ref{tab:cascade}).}
+  \label{fig:pareto}
+\end{figure}
+
+% ============================================================
+% SECTION 5: DISCUSSION & IMPLICATIONS FOR AORFB SCREENING
+% ============================================================
+\section{Discussion and Implications for AORFB Screening}
+\label{sec:discussion}
+
+Our four-tier audit carries direct, practical consequences for computational screening of stationary grid-storage electrolytes:
+
+\begin{enumerate}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Mandatory guardrails for alkaline AORFB screening:} Double-zeta single-conformer calculations without thermal corrections can manufacture $+6\,\mathrm{kcal\,mol^{-1}}$ false positives in alkaline hydrolysis resistance and $\pm 75\,\mathrm{mV}$ redox errors. Reliable screening of flexible aza-aromatics requires diffuse triple-zeta basis sets with dispersion (\texttt{def2-TZVPD+\hspace{0pt}D3BJ}), multi-conformer Boltzmann ensembles (extending beyond $5$ conformers when flexible adducts such as \texttt{78\_diNMe2\_5dLF\_\_oh} hit the cutoff), and ZPE/thermal free energies.
+  \item \textbf{Design trade-off in $5$-deazaflavins:} In the rigid $7,8$-dimethyl parent ($\mathrm{78\_diMe\_LF \to 78\_diMe\_5dLF}$), $\mathrm{N5 \to C5}$ delivers a genuine, reproducible cathodic shift ($-114.3\,\mathrm{mV}$, consistent with experimental riboflavin $\to$ 5-deazariboflavin, $-74\,\mathrm{mV}$~\cite{MSOX2007}) alongside a modest $+1.99\,\mathrm{kcal\,mol^{-1}}$ electronic stabilization. Adding $7,8$-donors does \emph{not} stack hydrolysis protection, but instead drives deep cathodic shifts ($-132$ to $-243\,\mathrm{mV}$) that push potentials toward or beyond the $-0.828\,\mathrm{V}$ thermodynamic HER line (where carbon-electrode overpotential governs practical operation, as in $\mathrm{DHPS}$~\cite{Hollas2018}).
+  \item \textbf{Electrode kinetics and remaining unknowns:} Because reduced $5$-deazaflavins form $\mathrm{C5\text{-}H_2}$ without a stabilized semiquinone radical, heterogeneous electron-transfer kinetics on carbon electrodes, competing nucleophilic attack at $\mathrm{C2=O}$ or $\mathrm{C5}$, conformational entropy, and explicit-water transition-state barriers ($\Delta G^\ddagger$) remain decisive experimental hurdles.
+\end{enumerate}
+
+% ============================================================
+% SECTION 6: FUTURE WORK & CONCLUSION
+% ============================================================
+\section{Future Work and Conclusion}
+\label{sec:conclusion}
+
+Future experimental and computational work should prioritize (i) expanding Boltzmann conformational searches (without a $5$-conformer cap) with DFT-level frequencies and explicit $\mathrm{OH^-(H_2O)_n}$ transition states; (ii) evaluating competing $\mathrm{C2/C5}$ nucleophilic pathways; and (iii) measuring heterogeneous electron-transfer rates ($k_0$) and alkaline $^{1}\mathrm{H}$ NMR calendar aging of $\mathrm{N10}$-solubilized $7,8$-dimethyl-$5$-deazaflavin against $\mathrm{FMN}$ and $\mathrm{ACA}$ pending collaborative laboratory arrangements.
+
+In conclusion, subjecting single-atom $\mathrm{N5 \to C5}$ reprogramming in alkaline isoalloxazines to a rigorous four-tier GPU audit demonstrates that the apparent $+6\,\mathrm{kcal\,mol^{-1}}$ hydrolysis gain in substituted $7,8$-donor derivatives is a double-zeta, single-conformer artifact that collapses to $\Delta\Delta G \approx 0$ under Boltzmann \texttt{def2-TZVPD+\hspace{0pt}D3BJ} + thermal auditing. Only the rigid $7,8$-dimethyl parent retains a modest $+2.0\,\mathrm{kcal\,mol^{-1}}$ electronic stabilization ($-114\,\mathrm{mV}$ redox shift), while $7,8$-donors exhibit a $4\text{--}6\times$ non-additive cathodic amplification in $5$-deazaflavins driven by $\mathrm{C5\text{-}H_2}$ conjugation loss. Reporting both this partial negative result on alkaline hydrolysis and the promising, ensemble-converged redox tunability ($-114$ to $-315\,\mathrm{mV}$) provides a transparent, reproducible benchmark for next-generation AORFB electrolyte screening.
+
+% ============================================================
+% DECLARATIONS
+% ============================================================
+\section*{Declarations}
+
+\subsection*{Data and Code Availability}
+All verified JSON/CSV datasets ($59$ double-zeta states, $24$ diffuse triple-zeta states, and the A100 multi-conformer Boltzmann + \texttt{xtb --hess} audit), Python scripts, notebooks, and LaTeX sources are archived in Zenodo under DOI \href{https://doi.org/10.5281/zenodo.24850176}{10.5281/zenodo.24850176}.
+
+\subsection*{Funding, Conflict of Interest, and Author Contributions}
+No external funding was received for this independent research, and the author declares no competing financial interests. Andr\'es Sebasti\'an Pirolo conceived the study, executed all GPU4PySCF and conformational audits, and authored the manuscript.
+
+\subsection*{AI-Assisted Workflow Disclosure}
+Large language model assistants were used as coding, critical-audit, and editing tools during script generation and verification; all quantum-chemical calculations were executed independently on NVIDIA H100/A100 GPU hardware, and all scientific interpretations remain the sole responsibility of the author.
+
+\subsection*{Licensing and Attribution}
+The manuscript PDF, LaTeX source, and figures are licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). Accompanying Python scripts, notebooks, verification code, and structured datasets are distributed as source-available software and data (free for noncommercial academic and educational use) under the PolyForm Noncommercial License 1.0.0 (\url{https://polyformproject.org/licenses/noncommercial/1.0.0}); commercial inquiries may be directed to \href{mailto:lctrnc1@gmail.com}{lctrnc1@gmail.com} or \href{mailto:andrespirolo@gmail.com}{andrespirolo@gmail.com}. As an academic courtesy (without adding restrictions beyond CC BY-NC 4.0), researchers citing this work are invited to notify the author by email.
+
+% ============================================================
+% REFERENCES
+% ============================================================
+\begin{thebibliography}{15}
+
+\bibitem{Lin2015}
+K.~Lin, Q.~Chen, M.~R.~Gerhardt \textit{et al.} (2015). Alkaline quinone flow battery. \textit{Science}, 349(6255), 1529--1532. \href{https://doi.org/10.1126/science.aab3033}{DOI: 10.1126/science.aab3033}
+
+\bibitem{Lin2016}
+K.~Lin, R.~G\'omez-Bombarelli, E.~S.~Beh \textit{et al.} (2016). A redox-flow battery with an alloxazine-based organic electrolyte. \textit{Nat. Energy}, 1(9), 16102. \href{https://doi.org/10.1038/nenergy.2016.102}{DOI: 10.1038/nenergy.2016.102}
+
+\bibitem{Orita2016}
+A.~Orita, M.~G.~Verde, M.~Sakai, and Y.~S.~Meng (2016). A biomimetic redox flow battery based on flavin mononucleotide. \textit{Nat. Commun.}, 7(1), 13230. \href{https://doi.org/10.1038/ncomms13230}{DOI: 10.1038/ncomms13230}
+
+\bibitem{Hollas2018}
+A.~Hollas, X.~Wei, V.~Murugesan \textit{et al.} (2018). A biomimetic high-capacity phenazine-based anolyte for aqueous organic redox flow batteries. \textit{Nat. Energy}, 3(6), 508--514. \href{https://doi.org/10.1038/s41560-018-0167-3}{DOI: 10.1038/s41560-018-0167-3}
+
+\bibitem{Stankovich1976}
+M.~T.~Stankovich and V.~Massey (1976). Determination of the redox potential of deazariboflavin by equilibration with flavins. \textit{Biochim. Biophys. Acta}, 452(2), 335--344. \href{https://doi.org/10.1016/0005-2744(76)90183-2}{DOI: 10.1016/0005-2744(76)90183-2}
+
+\bibitem{Zhang2022}
+Q.~Zhang, A.~Khetan, E.~Sorkun, and S.~Er (2022). Discovery of aza-aromatic anolytes for aqueous redox flow batteries via high-throughput screening. \textit{J. Mater. Chem. A}, 10(41), 22214--22227. \href{https://doi.org/10.1039/D2TA05674G}{DOI: 10.1039/D2TA05674G}
+
+\bibitem{Simkova2025}
+L.~\v{S}imkov\'a, E.~Svobodov\'a, A.~Li\v{s}ka, K.~Lu\v{s}pai, R.~Cibulka, and J.~Ludv\'ik (2025). Redox properties of flavin derivatives: A comparative study. \textit{Electrochim. Acta}, 543, 147520. \href{https://doi.org/10.1016/j.electacta.2025.147520}{DOI: 10.1016/j.electacta.2025.147520}
+
+\bibitem{MSOX2007}
+M.~S.~Jorns \textit{et al.} (2007). Biosynthesis of covalently bound flavin: Redox potentials of riboflavin ($-199\,\mathrm{mV}$) and 5-deazariboflavin ($-273\,\mathrm{mV}$). \textit{Biochemistry} / PMC1993914. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1993914/}{PMC1993914}
+
+\bibitem{PiroloCoenzyme2026}
+A.~S.~Pirolo (2026). Dual-Manifold Quantum Thermodynamics and Pareto-Breaking Electronic Reprogramming of Biomimetic Nicotinamide and Flavin Coenzymes for Accessible Biocatalysis. \textit{Zenodo}, Version 1.0. \href{https://doi.org/10.5281/zenodo.24647394}{DOI: 10.5281/zenodo.24647394}
+
+\bibitem{Bannwarth2019}
+C.~Bannwarth, S.~Ehlert, and S.~Grimme (2019). GFN2-xTB---An accurate and broadly parametrized self-consistent tight-binding quantum chemical method. \textit{J. Chem. Theory Comput.}, 15(3), 1652--1671. \href{https://doi.org/10.1021/acs.jctc.8b01176}{DOI: 10.1021/acs.jctc.8b01176}
+
+\bibitem{Ehlert2021}
+S.~Ehlert \textit{et al.} (2021). Robust and efficient implicit solvation model for fast semiempirical methods. \textit{J. Chem. Theory Comput.}, 17(7), 4250--4261. \href{https://doi.org/10.1021/acs.jctc.1c00471}{DOI: 10.1021/acs.jctc.1c00471}
+
+\bibitem{Weigend2005}
+F.~Weigend and R.~Ahlrichs (2005). Balanced basis sets of split valence, triple zeta valence and quadruple zeta valence quality for H to Rn. \textit{Phys. Chem. Chem. Phys.}, 7, 3297--3305. \href{https://doi.org/10.1039/b508541a}{DOI: 10.1039/b508541a}
+
+\bibitem{Wu2024}
+X.~Wu \textit{et al.} (2024). GPU4PySCF: High-performance GPU-accelerated density functional theory. \textit{arXiv:2404.09452}. \href{https://doi.org/10.48550/arXiv.2404.09452}{DOI: 10.48550/arXiv.2404.09452}
+
+\bibitem{Li2025}
+R.~Li \textit{et al.} (2025). Introducing GPU acceleration into the Python-based simulations of chemistry framework. \textit{J. Phys. Chem. A}, 129(5), 1459--1468. \href{https://pubs.acs.org/jpcafh/article/129/5/1459/3647735/Introducing-GPU-Acceleration-into-the-Python-Based}{ACS Publications}
+
+\end{thebibliography}
+
+\end{document}
