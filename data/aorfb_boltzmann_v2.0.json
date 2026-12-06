@@ -1,0 +1,79 @@
+{
+  "level_of_theory": "B3LYP-D3BJ/def2-TZVPD/C-PCM(Water) // GFN2-xTB/ALPB(H2O) multi-conformer Boltzmann ensemble + xtb --hess thermal/ZPE",
+  "hardware": "NVIDIA A100-SXM4-40GB & H100 (CUDA 13.0, GPU4PySCF)",
+  "loo_cv_tzvpd_mV": {
+    "ACA": -57.4,
+    "LF_pH14": 114.9,
+    "DHPS": 114.9,
+    "MAE_LOO": 95.7,
+    "MAE_insample": 25.5
+  },
+  "matched_pairs_cascade": [
+    {
+      "pair": "78_diMe_LF -> 78_diMe_5dLF",
+      "svp_single_oh": 6.36,
+      "tzvpd_single_oh": 1.87,
+      "tzvpd_boltz_oh": 1.99,
+      "dcorr_therm": 0.0,
+      "ddG_est": 1.99,
+      "svp_dE_mV": -93.0,
+      "tzvpd_boltz_dE_mV": -114.3
+    },
+    {
+      "pair": "78_diOMe_LF -> 78_diOMe_5dLF",
+      "svp_single_oh": 5.7,
+      "tzvpd_single_oh": 0.72,
+      "tzvpd_boltz_oh": 0.61,
+      "dcorr_therm": -0.79,
+      "ddG_est": -0.18,
+      "svp_dE_mV": -59.0,
+      "tzvpd_boltz_dE_mV": -314.7
+    },
+    {
+      "pair": "78_diNMe2_LF -> 78_diNMe2_5dLF",
+      "svp_single_oh": 6.28,
+      "tzvpd_single_oh": 2.51,
+      "tzvpd_boltz_oh": 0.27,
+      "dcorr_therm": -0.77,
+      "ddG_est": -0.5,
+      "svp_dE_mV": -72.0,
+      "tzvpd_boltz_dE_mV": -215.1
+    },
+    {
+      "pair": "Isoalloxazine(H) -> 5d-Isoalloxazine(H)",
+      "svp_single_oh": null,
+      "tzvpd_single_oh": 1.42,
+      "tzvpd_boltz_oh": 1.42,
+      "dcorr_therm": 0.0,
+      "ddG_est": 1.42,
+      "svp_dE_mV": null,
+      "tzvpd_boltz_dE_mV": -135.0
+    }
+  ],
+  "non_additivity_vs_78diMe_parent": [
+    {
+      "substituent": "7,8-diOMe",
+      "scaffold": "Flavin (N5, LF)",
+      "ddE_OH_kcal": 2.22,
+      "dE_red_mV": -42.1
+    },
+    {
+      "substituent": "7,8-diOMe",
+      "scaffold": "5-Deazaflavin (C5, 5dLF)",
+      "ddE_OH_kcal": 0.84,
+      "dE_red_mV": -242.5
+    },
+    {
+      "substituent": "7,8-diNMe2",
+      "scaffold": "Flavin (N5, LF)",
+      "ddE_OH_kcal": 2.02,
+      "dE_red_mV": -30.7
+    },
+    {
+      "substituent": "7,8-diNMe2",
+      "scaffold": "5-Deazaflavin (C5, 5dLF)",
+      "ddE_OH_kcal": 0.3,
+      "dE_red_mV": -131.5
+    }
+  ]
+}
