@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, dataset, or software, please cite it."
+title: "Multi-Level Quantum Audit of Single-Atom N5 -> C5 Substitution in Alkaline Isoalloxazines: Basis-Set Attenuation, Conformational Boltzmann Collapse, and Non-Additive Redox Tuning"
+version: "2.0"
+date-released: "2026-12-05"
+doi: "10.5281/zenodo.24850176"
+authors:
+  - family-names: "Pirolo"
+    given-names: "Andrés Sebastián"
+    orcid: "https://orcid.org/0009-0004-3899-1222"
+    email: "lctrnc1@gmail.com"
+license: "PolyForm-Noncommercial-1.0.0"
