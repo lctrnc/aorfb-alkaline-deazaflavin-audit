@@ -1,0 +1,33 @@
+SCIENTIFIC SCOPE, ATTRIBUTION & LICENSING DISCLAIMER
+====================================================
+
+Title: Single-Atom N5 -> C5 Substitution Modulates Reduction Potential and
+Carbonyl Electrophilicity in Matched Alkaline Isoalloxazines: A Diffuse
+Triple-Zeta DFT and Born-Charging Audit (Version 2.0, December 5, 2026)
+
+Author: Andrés Sebastián Pirolo (ORCID: 0009-0004-3899-1222)
+DOI: https://doi.org/10.5281/zenodo.24850176
+Contact: lctrnc1@gmail.com / andrespirolo@gmail.com
+
+1. ATTRIBUTION & ACADEMIC COURTESY NOTIFICATION:
+   The manuscript PDF, LaTeX source, and figures are licensed under CC BY-NC 4.0.
+   Any citation or reproduction must properly attribute Andrés Sebastián Pirolo
+   (ORCID: 0009-0004-3899-1222, DOI: 10.5281/zenodo.24850176). As an academic
+   courtesy (without adding restrictions beyond CC BY-NC 4.0), authors citing
+   or referencing this work in articles, preprints, or pamphlets are invited to
+   notify lctrnc1@gmail.com.
+
+2. COMPUTATIONAL SCOPE & LIMITATIONS:
+   All thermodynamic values represent stationary-state electronic DFT energies
+   (59 def2-SVP states + 24 B3LYP-D3BJ/def2-TZVPD/C-PCM states on NVIDIA H100)
+   on single GFN2-xTB/ALPB geometries without ZPE, thermal corrections, or
+   harmonic frequencies. Only strictly iso-charge relative trends (Delta-Delta-E)
+   should be interpreted; C5-H2 electrode kinetics, competing C2/C5 attack,
+   synthesis, and flow-cell cycling remain for experimental testing.
+
+3. SOFTWARE & DATASET COMMERCIAL RESTRICTIONS:
+   Accompanying Python scripts, notebooks, verification code, and structured
+   datasets are distributed as source-available software/data (free for
+   noncommercial academic/educational use) under the PolyForm Noncommercial License
+   1.0.0 (see LICENSE.txt). Commercial use of the software/datasets requires a
+   separate written commercial license from Andrés Sebastián Pirolo.
